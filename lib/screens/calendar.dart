@@ -1,6 +1,13 @@
+// Dart
+
+// Packages
 import 'package:flutter/material.dart';
 
+// Local
+
 // TODO: update calendar based on selected month
+
+/// Creates a widget displaying a calendar month as a grid of days. Each day can have multiple events that are listed in a corresponding tile.
 class CalendarMonthView extends StatelessWidget {
   const CalendarMonthView({super.key});
 
@@ -12,7 +19,7 @@ class CalendarMonthView extends StatelessWidget {
         spacing: 5,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          MonthSpecifier(),
+          _MonthSpecifier(),
           for (int i = 0; i < 5; i++)
             Expanded(
               child: Row(
@@ -21,7 +28,7 @@ class CalendarMonthView extends StatelessWidget {
                 children: [
                   for (int j = 0; j < 7; j++)
                     Expanded(
-                      child: CalendarMonthTile(text: (i * 7 + j).toString()),
+                      child: _CalendarMonthTile(text: (i * 7 + j).toString()),
                     ),
                 ],
               ),
@@ -32,8 +39,9 @@ class CalendarMonthView extends StatelessWidget {
   }
 }
 
-class CalendarMonthTile extends StatelessWidget {
-  const CalendarMonthTile({super.key, this.text = 'Event'});
+/// Creates a widget representing a day in a month.
+class _CalendarMonthTile extends StatelessWidget {
+  const _CalendarMonthTile({this.text = 'Event'});
 
   final String text;
 
@@ -59,14 +67,18 @@ class CalendarMonthTile extends StatelessWidget {
   }
 }
 
-class MonthSpecifier extends StatefulWidget {
-  const MonthSpecifier({super.key});
+/// Creates a widget in which a month can be selected.
+class _MonthSpecifier extends StatefulWidget {
+  const _MonthSpecifier();
 
   @override
-  State<MonthSpecifier> createState() => _MonthSpecifierState();
+  State<_MonthSpecifier> createState() => _MonthSpecifierState();
 }
 
-class _MonthSpecifierState extends State<MonthSpecifier> {
+/// Creates the state for a `_MonthSpecifier` widget.
+/// 
+/// The state keeps track of the `month` and `year` displayed by the calendar.
+class _MonthSpecifierState extends State<_MonthSpecifier> {
   int month = DateTime.now().month;
   int year  = DateTime.now().year;
 
