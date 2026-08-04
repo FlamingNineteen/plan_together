@@ -4,7 +4,7 @@
 import 'package:flutter/material.dart';
 
 // Local
-import 'screens/calendar.dart';
+import 'screens/calendar_month.dart';
 
 void main() {
   runApp(const MainApp());
